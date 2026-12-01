@@ -310,9 +310,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        const cityData = <?= json_encode(get_indian_locations(), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_SUBST) ?>;
-        const stateSelect = document.querySelector('select[name="profile-state"]');
-        const citySelect = document.querySelector('select[name="profile-city"]');
+        const cityData = <?= json_encode(get_indian_locations(), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+        const stateSelect = document.querySelector('#profile-state');
+        const citySelect = document.querySelector('#profile-city');
 
         stateSelect.addEventListener('change', function() {
             const state = this.value;

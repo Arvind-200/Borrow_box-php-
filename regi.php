@@ -125,7 +125,7 @@ if (!is_array($old)) {
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        const cityData = <?= json_encode(get_indian_locations(), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_SUBST) ?>;
+        const cityData = <?= json_encode(get_indian_locations(), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
         const stateSelect = document.querySelector('select[name="state"]');
         const citySelect = document.querySelector('select[name="city"]');
 
@@ -139,6 +139,23 @@ if (!is_array($old)) {
                 opt.value = opt.textContent = city;
                 citySelect.appendChild(opt);
             });
+        });
+
+        // On page load, if a state is already selected (e.g. form returned with errors),
+        // immediately populate the city options so the user sees cities without
+        // having to re-select the state.
+        document.addEventListener('DOMContentLoaded', function() {
+            const initialState = stateSelect.value;
+            if (initialState) {
+                const cities = cityData[initialState] || [];
+                citySelect.innerHTML = '<option value="">Select city</option>';
+                citySelect.disabled = false;
+                cities.forEach(city => {
+                    const opt = document.createElement('option');
+                    opt.value = opt.textContent = city;
+                    citySelect.appendChild(opt);
+                });
+            }
         });
     </script>
 </body>
