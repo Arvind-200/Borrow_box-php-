@@ -1,0 +1,53 @@
+# Backup files
+*.bak*
+*.bak
+
+# Developer/test scripts
+check_deps.php
+func_test.php
+gen_hashes.php
+run_migration.php
+test_db.php
+test_home.php
+test_home_flow.php
+verify_restoration.php
+
+# Outdated SQL (keep exisit_borrowbox.sql!)
+database/seed.sql
+database/borrow_requests.sql
+database/reviews.sql
+database/reports.sql
+database/admin_activity_logs.sql
+
+# Migration files (already applied in exisit_borrowbox.sql)
+database/migrations/*.sql
+
+# Unused MVC skeleton
+app/Controllers/
+app/Middleware/
+app/Core/Controller.php
+app/Core/Database.php
+app/Models/Category.php
+app/Models/PlatformSetting.php
+config/
+resources/views/
+
+# IDE/OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Runtime/uploaded files (keep directories but not contents)
+uploads/*
+!uploads/.htaccess
+storage/rate_limits/*
+!storage/.htaccess
+
+# Logs
+*.log
+error_log
+
+# Private database files
+/database/exisit_borrowbox.sql
+/database/bootstrap_admin.php
