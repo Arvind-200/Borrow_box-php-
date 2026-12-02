@@ -47,6 +47,8 @@ unset($_SESSION['login_old_email']);
                     <div class="alert alert-danger text-center">Something went wrong. Please try again.</div>
                 <?php elseif ($message === 'success'): ?>
                     <div class="alert alert-success text-center">Registration successful. Please log in.</div>
+                <?php elseif ($message === 'reset'): ?>
+                    <div class="alert alert-success text-center">Your password has been reset. Please log in with your new password.</div>
                 <?php elseif ($message === 'logout'): ?>
                     <div class="alert alert-success text-center">You have been logged out.</div>
                 <?php endif; ?>
@@ -65,8 +67,9 @@ unset($_SESSION['login_old_email']);
                     <button type="submit" class="btn btn-primary w-100 py-2">Login</button>
                 </form>
 
-                <div class="text-center mt-3">
-                    <a href="regi.php" class="text-decoration-none">Create a new account</a>
+                <div class="d-flex justify-content-between mt-3">
+                    <a href="regi.php" class="text-decoration-none">Create account</a>
+                    <a href="forgot_password.php" class="text-decoration-none">Forgot password?</a>
                 </div>
             </div>
         </div>

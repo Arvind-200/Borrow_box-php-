@@ -42,6 +42,7 @@ Thumbs.db
 uploads/*
 !uploads/.htaccess
 storage/rate_limits/*
+storage/password_resets/*
 !storage/.htaccess
 
 # Logs

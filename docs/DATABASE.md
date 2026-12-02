@@ -39,6 +39,7 @@
 | `reviews` | 0 | Completed-borrow reviews |
 | `reports` | 0 | Reports on products/users/reviews |
 | `admin_activity_logs` | 0 | Moderation audit trail |
+| `password_resets` | 0 | Hashed, single-use password reset tokens |
 
 ---
 
@@ -56,6 +57,7 @@ erDiagram
     products ||--o{ reviews : "rated_in (product_id)"
     users ||--o{ reports : "reports (reporter_id)"
     users ||--o{ admin_activity_logs : "acts (admin_id)"
+    users ||--o{ password_resets : "requests (user_id)"
 
     users {
         int id PK
@@ -179,6 +181,25 @@ erDiagram
 | `last_warned_at` | `datetime` | yes | NULL | Last warning time |
 
 Indexes: `PRIMARY (id)`, `UNIQUE email`.
+
+### `password_resets`
+
+Stores one-time password reset tokens for the forgot-password flow. Only the SHA-256 hash of
+the token is stored; the raw token exists only in the reset link.
+
+| Column | Type | Null | Default | Notes |
+|---|---|---|---|---|
+| `id` | `int unsigned` | no | auto | PK |
+| `user_id` | `int(11)` | no | — | FK → `users.id` `ON DELETE CASCADE` |
+| `token_hash` | `char(64)` | no | — | SHA-256 hex of the raw token |
+| `requested_ip` | `varchar(45)` | yes | NULL | Requesting client IP |
+| `expires_at` | `datetime` | no | — | `NOW() + 60 minutes` |
+| `used_at` | `datetime` | yes | NULL | Set when consumed or invalidated |
+| `created_at` | `timestamp` | no | `CURRENT_TIMESTAMP` | |
+
+Indexes: `PRIMARY (id)`, `UNIQUE token_hash`, `INDEX user_id`, `INDEX expires_at`.
+Tokens are single-use and expire after 60 minutes; requesting a new link invalidates older
+unused tokens for that user.
 
 ---
 

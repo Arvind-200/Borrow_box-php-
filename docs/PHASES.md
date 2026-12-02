@@ -20,14 +20,15 @@
 | 8 | Reports and moderation | Complete |
 | 9 | Admin console (users, reports, logs) | Complete |
 | 10 | Security hardening and documentation | Complete |
-| 11 | Backlog / future work | Not started |
+| 11 | Forgot password (reset link) | Complete |
+| 12 | Backlog / future work | Not started |
 
 ```mermaid
 flowchart LR
     P1[1 Foundation] --> P2[2 Profiles] --> P3[3 Catalog] --> P4[4 Discovery]
     P4 --> P5[5 Redesign] --> P6[6 Borrow] --> P7[7 Reviews]
     P7 --> P8[8 Reports] --> P9[9 Admin] --> P10[10 Hardening/Docs]
-    P10 --> P11[11 Backlog]
+    P10 --> P11[11 Forgot password] --> P12[12 Backlog]
     style P1 fill:#eaf3fe,stroke:#0878e8
     style P2 fill:#eaf3fe,stroke:#0878e8
     style P3 fill:#eaf3fe,stroke:#0878e8
@@ -38,7 +39,8 @@ flowchart LR
     style P8 fill:#eaf3fe,stroke:#0878e8
     style P9 fill:#eaf3fe,stroke:#0878e8
     style P10 fill:#eaf3fe,stroke:#0878e8
-    style P11 fill:#f5f8fc,stroke:#667085
+    style P11 fill:#eaf3fe,stroke:#0878e8
+    style P12 fill:#f5f8fc,stroke:#667085
 ```
 
 ---
@@ -171,7 +173,18 @@ stateDiagram-v2
 
 ---
 
-## 12. Phase 11 — Backlog / future work (not started)
+## 12. Phase 11 — Forgot password (complete)
+
+- `forgot_password.php` / `reset_password.php` for the request and reset steps.
+- `password_resets` table stores SHA-256 token hashes with a 60-minute expiry.
+- Single-use tokens; a new request invalidates older unused tokens.
+- Generic responses avoid revealing whether an email is registered.
+- Rate limited per IP and per email; CSRF-protected; session ID regenerated after reset.
+- Dev mail sink writes links to `storage/password_resets/mail.log`; swap in SMTP for production.
+
+---
+
+## 13. Phase 12 — Backlog / future work (not started)
 
 These are **not implemented**. They require explicit approval before work begins.
 
@@ -180,7 +193,7 @@ These are **not implemented**. They require explicit approval before work begins
 | Borrow request rate limiting | Known gap in `process_request.php` |
 | Add FK on `products.user_id` | Fix data integrity; clean orphan product 28 |
 | Replace outdated `database/seed.sql` | Or delete it to avoid confusion |
-| Password reset / email verification | Needs mail infrastructure |
+| Password reset / email verification | Password reset is done; email verification is still not implemented |
 | Notifications | In-app or email |
 | Multi-image gallery | Would need a new table |
 | Category/settings management UI | Categories are constants today |
@@ -191,7 +204,7 @@ These are **not implemented**. They require explicit approval before work begins
 
 ---
 
-## 13. Working agreement for future phases
+## 14. Working agreement for future phases
 
 1. Do not describe the unused MVC skeleton as active.
 2. Do not import `database/seed.sql`.

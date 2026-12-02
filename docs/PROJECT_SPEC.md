@@ -72,6 +72,8 @@ Account states: `active` (normal) and `blocked` (cannot log in / guarded pages r
 - FR-A6: A user can update name, phone, and location.
 - FR-A7: A user can change password by confirming the current password.
 - FR-A8: An existing account can be promoted to admin from the CLI.
+- FR-A9: A user can request a single-use, 60-minute password reset link by email and set a new
+  password from that link. Locally the link is written to a dev mail log.
 
 ### 5.2 Listings
 
@@ -142,7 +144,7 @@ Account states: `active` (normal) and `blocked` (cannot log in / guarded pages r
 | Session | HttpOnly, SameSite=Lax, strict mode, regeneration on login/password change |
 | Authorisation | Server-side role/status/ownership checks; never trust client ids |
 | Uploads | MIME + size validation, random names, execution blocked |
-| Rate limiting | Login, admin login, signup, product creation, review creation, report creation |
+| Rate limiting | Login, admin login, signup, password reset requests, product creation, review creation, report creation |
 | Privacy | No secrets, hashes, or personal data exposed publicly |
 | Usability | Responsive at 360/390/768/1024/1440 px; clear empty and error states |
 | Accessibility | Semantic landmarks, labelled forms, visible focus, status not by colour alone |
@@ -224,7 +226,7 @@ stateDiagram-v2
 - Chat, notifications, email sending.
 - Maps, geolocation, distance-based search.
 - KYC, identity or document verification.
-- Email verification and password reset.
+- Email verification (password reset is implemented with a local dev mail log).
 - Wishlist/favourites.
 - Multi-image galleries.
 - Category management UI (categories are fixed constants).

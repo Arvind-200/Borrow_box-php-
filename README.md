@@ -157,6 +157,8 @@ borrowbox/
 ├─ product_view.php          # product detail, borrow form, reviews, reports
 ├─ login.php / regi.php      # auth screens
 ├─ cheak.php / save.php      # login and registration handlers
+├─ forgot_password.php       # request a password reset link
+├─ reset_password.php        # set a new password from a reset link
 ├─ logout.php                # logout handler
 ├─ profile.php               # profile + password change
 ├─ header.php                # shared navigation
@@ -187,9 +189,9 @@ borrowbox/
 │
 ├─ app/                      # used helper classes
 │  ├─ Core/Service.php
-│  ├─ Models/BorrowRequest.php, Review.php, Report.php, AdminActivityLog.php
-│  ├─ Services/BorrowRequestService.php, ReviewService.php, ReportService.php, ModerationService.php
-│  └─ Validators/ReviewValidator.php, ReportValidator.php
+│  ├─ Models/BorrowRequest.php, Review.php, Report.php, AdminActivityLog.php, PasswordReset.php
+│  ├─ Services/BorrowRequestService.php, ReviewService.php, ReportService.php, ModerationService.php, PasswordResetService.php
+│  └─ Validators/ReviewValidator.php, ReportValidator.php, PasswordResetValidator.php
 │
 ├─ css/style.css             # blue/white design system
 ├─ js/script.js              # search suggestions + image preview
@@ -248,6 +250,8 @@ Full column definitions, keys, and invariants are in [`docs/DATABASE.md`](docs/D
 | `search_suggestions.php` | public | JSON suggestions (min 2 chars) |
 | `login.php` / `cheak.php` | guest | Login screen / handler |
 | `regi.php` / `save.php` | guest | Registration screen / handler |
+| `forgot_password.php` | guest | Request a password reset link |
+| `reset_password.php` | guest | Set a new password from a reset token |
 | `logout.php` | user | POST logout with CSRF |
 | `profile.php` | user | Profile and password update |
 | `product_list.php` | user | Own listings |
@@ -262,6 +266,17 @@ Full column definitions, keys, and invariants are in [`docs/DATABASE.md`](docs/D
 | `admin_users.php` | admin | User management |
 | `admin_reports.php` | admin | Report management |
 | `process_moderation.php` | admin | Moderation actions |
+
+### Forgot password
+
+1. A guest opens `forgot_password.php` and submits their email.
+2. If an active account exists, a single-use token (60-minute expiry) is created. Only its
+   SHA-256 hash is stored in `password_resets`.
+3. On this XAMPP setup the reset link is written to `storage/password_resets/mail.log`
+   (blocked from web access by `storage/.htaccess`). Replace `sendResetLink()` with SMTP for
+   real email delivery.
+4. `reset_password.php?token=...` validates the token, updates the password with
+   `password_hash()`, marks the token used, and redirects to login.
 
 ---
 

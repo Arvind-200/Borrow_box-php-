@@ -79,7 +79,7 @@ Read only the docs relevant to the task after the first orientation.
 - **Never instruct anyone to import `database/seed.sql`** — it targets a schema that does not
   exist and will fail.
 - Tables: `users`, `products`, `borrow_requests`, `reviews`, `reports`,
-  `admin_activity_logs`.
+  `admin_activity_logs`, `password_resets`.
 - Status values are fixed:
   - user role `user` / `admin`; status `active` / `blocked`;
   - product moderation `active` / `hidden` / `removed`; availability `Available` / `Not Available`;

@@ -130,6 +130,9 @@ $userId = require_active_user($pdo);
     if the account no longer exists and redirects blocked users.
   - `require_admin($pdo)` — active user whose DB role is `admin`; otherwise 403 + redirect.
 - Logout (`logout.php`) is POST + CSRF, clears the session, and redirects to login.
+- Password reset: `forgot_password.php` creates a single-use token (rate-limited per IP and
+  email); `reset_password.php` validates the SHA-256 token and updates the password. Tokens live
+  in `password_resets` and expire after 60 minutes.
 - Role and status are always re-read from the database on protected pages.
 
 ---
@@ -221,12 +224,23 @@ Used by `process_moderation.php`.
   admins, required reasons for destructive actions), update ratings when reviews change, and
   write to `admin_activity_logs`.
 
+### `PasswordResetService`
+
+Used by `forgot_password.php` and `reset_password.php`.
+
+- `requestReset()` — looks up an active account, invalidates older unused tokens, stores a
+  SHA-256 token hash with a 60-minute expiry, and writes the reset link to the dev mail log.
+- `resetPassword()` — locks the token row with `SELECT … FOR UPDATE`, updates the password hash,
+  marks the token used, and invalidates sibling tokens in one transaction.
+- `sendResetLink()` — local XAMPP sink at `storage/password_resets/mail.log`; replace with SMTP
+  for production.
+
 ### Models and validators
 
-- `BorrowRequest`, `Review`, `Report`, `AdminActivityLog` provide typed row objects and static
-  finders / save methods using prepared statements.
-- `ReviewValidator` and `ReportValidator` normalise and validate input and return
-  `[$data, $errors]`.
+- `BorrowRequest`, `Review`, `Report`, `AdminActivityLog`, `PasswordReset` provide typed row
+  objects and static finders / save methods using prepared statements.
+- `ReviewValidator`, `ReportValidator`, and `PasswordResetValidator` normalise and validate input
+  and return `[$data, $errors]`.
 
 ---
 
@@ -267,6 +281,8 @@ Used by `process_moderation.php`.
 | `product_create` | user id | 10 / 3600 s |
 | `review_create` | user id | 20 / 3600 s |
 | `report_create` | user id | 10 / 3600 s |
+| `forgot_password_ip` | IP | 5 / 900 s |
+| `forgot_password_email` | email | 5 / 900 s |
 
 Borrow request creation is **not** rate-limited.
 
